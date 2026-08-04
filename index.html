@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Live cricket match insights and simple data-led predictions." />
+    <title>PitchCast — Cricket Predictions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-glow"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="PitchCast home"><span class="brand-mark">P</span>PitchCast</a>
+      <div class="live-status"><span></span> LIVE DATA</div>
+      <button class="refresh-button" id="refreshButton" type="button" aria-label="Refresh matches">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-14.8-4L3 9m0-5v5h5m-4 4a8.1 8.1 0 0 0 14.8 4L21 15m0 5v-5h-5"/></svg>
+        Refresh
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Match intelligence, simplified</p>
+        <h1>Follow the game.<br /><em>Back your call.</em></h1>
+        <p class="hero-copy">Live fixtures and clear, data-led win signals for cricket fans who like to stay one ball ahead.</p>
+        <a href="#matches" class="explore-link">Explore live matches <span>↓</span></a>
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      </section>
+
+      <section class="toolbar" aria-label="Match controls">
+        <div class="match-count"><span id="matchCount">—</span> matches found</div>
+        <div class="filters" role="group" aria-label="Filter matches">
+          <button class="filter active" data-filter="all" type="button">All</button>
+          <button class="filter" data-filter="live" type="button">Live now</button>
+          <button class="filter" data-filter="upcoming" type="button">Upcoming</button>
+        </div>
+      </section>
+
+      <section class="matches" id="matches" aria-live="polite">
+        <div class="section-heading"><div><p class="eyebrow">Today’s board</p><h2>Matches to watch</h2></div><p id="lastUpdated" class="updated"></p></div>
+        <div class="match-grid" id="matchGrid">
+          <div class="state-card loading"><i></i><p>Loading the scorecard…</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>PitchCast / 2026</span><span>Predictions are informative, not guarantees.</span></footer>
+    <template id="matchTemplate">
+      <article class="match-card">
+        <div class="card-top"><span class="format"></span><span class="status"></span></div>
+        <p class="match-name"></p>
+        <div class="teams"></div>
+        <div class="prediction"><div class="prediction-label"><span>PitchCast signal</span><strong></strong></div><div class="probability"><span></span></div><p></p></div>
+        <div class="card-bottom"><span class="date"></span><button type="button" class="details-button">Match details <span>→</span></button></div>
+      </article>
+    </template>
+    <dialog id="matchDialog"><button class="close-dialog" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
